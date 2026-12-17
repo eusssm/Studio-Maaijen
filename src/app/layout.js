@@ -1,4 +1,5 @@
 import localFont from "next/font/local";
+import StudioChatWidget from "../components/StudioChatWidget";
 
 /* Zelf gehoste lettertypes (SIL OFL), zelfde set als de CV-site */
 const instrumentSans = localFont({
@@ -91,6 +92,7 @@ export default function RootLayout({ children }) {
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         {children}
+        <StudioChatWidget />
       </body>
     </html>
   );
