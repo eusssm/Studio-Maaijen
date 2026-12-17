@@ -2,6 +2,8 @@ import { performRequest } from "../../../lib/datocms";
 import { curateProjects } from "../../lib/curated-cases";
 import WorkOverviewClient from "../../components/WorkOverviewClient";
 
+export const revalidate = 3600;
+
 export const metadata = {
   alternates: { canonical: '/work' },
   title: "Werk",

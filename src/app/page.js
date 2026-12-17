@@ -3,6 +3,8 @@ import { curateProjects } from "../lib/curated-cases";
 import HomeClient from "../components/HomeClient";
 import { FAQ_ITEMS } from "../lib/faq";
 
+export const revalidate = 3600;
+
 export const metadata = {
   alternates: { canonical: "/" },
 };

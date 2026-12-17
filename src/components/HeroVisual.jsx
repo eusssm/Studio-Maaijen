@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useState, useCallback, useRef } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import gsap from 'gsap';
 
 /**
@@ -231,13 +232,13 @@ export default function HeroVisual({ slides = [] }) {
                     if (!isTop) setActive(idx);
                   }}
                 >
-                  <img
+                  <Image
                     src={slide.src}
                     alt={slide.client || 'Case preview'}
+                    fill
+                    sizes="(max-width: 760px) 90vw, 510px"
                     className="m-stack-img"
-                    loading={idx === 0 ? 'eager' : 'lazy'}
-                    decoding="async"
-                    fetchPriority={idx === 0 ? 'high' : undefined}
+                    priority={idx === 0}
                   />
 
                   {isTop && (

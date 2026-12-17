@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import gsap from 'gsap';
 import HeroVisual from './HeroVisual';
 import { PackageGrid } from './PackageCards';
@@ -476,13 +477,16 @@ export default function HomeClient({ homepage, projects = [], testimonials = [],
         {/* Bovenste balk: Intro links + 4 ultra-clean nav kolommen rechts */}
         <div className="m-hero-top">
           <div className="m-hero-intro-col" data-h-hero-fade>
-            <p className="m-hero-intro">
+            <h1 className="m-hero-intro">
               <strong>Studio Maaijen<sup>®</sup></strong> — een ontwerpstudio die merken en digitale ervaringen vormgeeft met rust, helderheid en tijdloos vakmanschap. Vanuit Ridderkerk help ik ambitieuze bedrijven laten zien wie ze zijn en waar ze voor staan.
-            </p>
-            <Link href="/start?bron=hero" className="m-hero-cta" data-h-magnet>
-              <CharSwap text="Gratis website-preview" />
-              <i aria-hidden="true">→</i>
-            </Link>
+            </h1>
+            <div className="m-hero-cta-wrap">
+              <Link href="/start?bron=hero" className="m-hero-cta" data-h-magnet>
+                <CharSwap text="Gratis website-preview" />
+                <i aria-hidden="true">→</i>
+              </Link>
+              <span className="m-hero-cta-note">7 korte vragen · binnen 2 min een eerste ontwerp</span>
+            </div>
           </div>
 
           <nav className="m-hero-topnav" aria-label="Snelnavigatie" data-h-hero-fade>
@@ -510,14 +514,14 @@ export default function HomeClient({ homepage, projects = [], testimonials = [],
         {/* Onderaan: Monumentaal woordmerk links + © 2013-26 & Live Klok rechts */}
         <div className="m-hero-bottom">
           <div className="m-hero-wordmark-wrap" data-h-hero-headline>
-            <h1 className="m-hero-wordmark" aria-label="Studio Maaijen">
+            <div className="m-hero-wordmark" aria-hidden="true">
               <SplitChars
                 text="Studio Maaijen"
                 className="m-hero-wordmark-text"
                 attr="data-m-hero-char"
               />
               <sup className="m-hero-reg" data-m-hero-char>®</sup>
-            </h1>
+            </div>
           </div>
 
           <div className="m-hero-right-meta" data-h-hero-fade>
@@ -572,11 +576,12 @@ export default function HomeClient({ homepage, projects = [], testimonials = [],
 
                       <div className="m-expand-media">
                         {proj.coverImage?.url ? (
-                          <img
+                          <Image
                             src={sized(proj.coverImage.url, 1400)}
                             alt={proj.title || name}
-                            loading={idx < 2 ? 'eager' : 'lazy'}
-                            decoding="async"
+                            fill
+                            sizes="(max-width: 1080px) 92vw, 640px"
+                            priority={idx < 2}
                           />
                         ) : (
                           <div className="m-expand-placeholder">{name.slice(0, 2)}</div>
@@ -682,15 +687,16 @@ export default function HomeClient({ homepage, projects = [], testimonials = [],
 
                 <div className="m-reel-media">
                   {reelSlides.map((sl, i) => (
-                    <img
+                    <Image
                       key={sl.slug || i}
                       ref={el => {
                         reelImgRefs.current[i] = el;
                       }}
                       src={sl.src}
                       alt={sl.client}
+                      fill
+                      sizes="(max-width: 760px) 92vw, 1280px"
                       className={`m-reel-img ${i === reelIdx ? 'is-active' : ''}`}
-                      loading="lazy"
                     />
                   ))}
                 </div>
@@ -780,13 +786,15 @@ export default function HomeClient({ homepage, projects = [], testimonials = [],
                       .map((_, ti) => reelSlides[(i + ti) % reelSlides.length])
                       .slice(0, 3)
                       .map((sl, ti) => (
-                        <img
+                        <Image
                           key={ti}
                           src={sl.src}
                           alt=""
+                          width={68}
+                          height={68}
+                          sizes="34px"
                           className="m-number-thumb"
                           data-m-thumb={ti}
-                          loading="lazy"
                         />
                       ))}
                   </div>
@@ -824,11 +832,11 @@ export default function HomeClient({ homepage, projects = [], testimonials = [],
           <div className="m-founder-grid">
             <figure className="m-founder-portrait">
               <div className="m-founder-img-wrap" data-m-parallax="-65">
-                <img
+                <Image
                   src={portraitImage}
                   alt="Eugène Maaijen — Oprichter & Creative Director van Studio Maaijen"
-                  loading="lazy"
-                  decoding="async"
+                  fill
+                  sizes="(max-width: 900px) 92vw, 520px"
                 />
               </div>
               <figcaption className="m-founder-caption" data-m-parallax="-24">

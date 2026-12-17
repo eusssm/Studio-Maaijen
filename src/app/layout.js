@@ -77,7 +77,7 @@ const jsonLd = {
     "name": "Websitepakketten",
     "itemListElement": [
       { "@type": "Offer", "name": "Landingspagina", "price": "80", "priceCurrency": "EUR", "description": "€ 80 per maand excl. btw gedurende 12 maanden, daarna € 30 per maand." },
-      { "@type": "Offer", "name": "Website met meerdere pagina's", "price": "80", "priceCurrency": "EUR", "description": "€ 80 per maand excl. btw gedurende 18 maanden, daarna € 30 per maand." }
+      { "@type": "Offer", "name": "Bedrijfswebsite", "price": "80", "priceCurrency": "EUR", "description": "€ 80 per maand excl. btw gedurende 18 maanden, daarna € 30 per maand." }
     ]
   },
   "sameAs": [

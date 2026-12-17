@@ -88,7 +88,7 @@ export default function PakkettenClient({ packages = [], siteSetting, homepage }
                 <span className="waas-eyebrow">02 · Hosting &amp; onderhoud</span>
                 <h2 className="h-maint-title">Veilig online, technisch bijgehouden</h2>
                 <p className="h-maint-sub">
-                  Na het opbouwtraject van 12 maanden (landingspagina) of 18 maanden (gewone website) zakt je maandbedrag
+                  Na het opbouwtraject van 12 maanden (landingspagina) of 18 maanden (bedrijfswebsite) zakt je maandbedrag
                   automatisch naar € 30 excl. btw voor hosting, beveiliging en doorlopend onderhoud.
                 </p>
               </div>

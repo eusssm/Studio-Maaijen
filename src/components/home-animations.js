@@ -494,32 +494,30 @@ export function initHomeMotion(root) {
 
       ScrollTrigger.create({
         trigger: card,
-        start: 'top 88%',
+        start: 'top 95%',
         once: true,
         onEnter: () => {
           gsap.to(card, {
             opacity: 1,
             y: 0,
-            duration: 0.95,
+            duration: 0.7,
             ease: 'power3.out',
-            delay: cardIdx * 0.08,
+            delay: cardIdx * 0.05,
           });
 
           // Laat elke cijferstrip verticaal naar zijn eindcijfer rollen (0..9 -> -digit * 10%)
           strips.forEach((strip, sIdx) => {
             const targetDigit = parseInt(strip.getAttribute('data-m-slot-digit') || '0', 10);
-            const extraDelay = parseFloat(strip.getAttribute('data-m-slot-delay') || '0');
-            // Voor een echt slot-machine gevoel bij het cijfer 0 (zoals de '0' in 20, 50, 30),
-            // rolt hij eerst vanaf 9 terug naar 0!
+            const extraDelay = parseFloat(strip.getAttribute('data-m-slot-delay') || '0') * 0.55;
             if (targetDigit === 0 && sIdx > 0) {
               gsap.fromTo(
                 strip,
-                { yPercent: -90 },
+                { yPercent: -20 },
                 {
                   yPercent: 0,
-                  duration: 1.55,
-                  ease: 'expo.inOut',
-                  delay: 0.12 + cardIdx * 0.1 + extraDelay,
+                  duration: 0.85,
+                  ease: 'expo.out',
+                  delay: 0.04 + cardIdx * 0.05 + extraDelay,
                 }
               );
             } else {
@@ -528,9 +526,9 @@ export function initHomeMotion(root) {
                 { yPercent: 0 },
                 {
                   yPercent: -targetDigit * 10,
-                  duration: 1.45,
-                  ease: 'expo.inOut',
-                  delay: 0.08 + cardIdx * 0.1 + extraDelay,
+                  duration: 0.85,
+                  ease: 'expo.out',
+                  delay: 0.04 + cardIdx * 0.05 + extraDelay,
                 }
               );
             }
