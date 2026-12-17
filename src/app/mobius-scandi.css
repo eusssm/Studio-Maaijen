@@ -131,6 +131,8 @@ body:has(.h-root) {
 
 /* Op de homepage verschijnt de zwevende balk pas zodra je voorbij de hero scrollt (aangestuurd door GSAP) */
 .h-home .h-nav:not(.is-scrolled) {
+  opacity: 0;
+  visibility: hidden;
   pointer-events: none;
 }
 .h-home .h-nav.is-scrolled {
@@ -373,9 +375,9 @@ body:has(.h-root) {
 
 .m-hero-stack {
   position: relative;
-  /* Krachtige centrale verhouding zonder het woordmerk onderin te verbergen */
-  width: clamp(290px, 28vw, 440px);
-  aspect-ratio: 4 / 4.55;
+  /* Landscape 16:10.6 zodat device-mockups en headlines volledig zichtbaar blijven */
+  width: clamp(320px, 35vw, 510px);
+  aspect-ratio: 16 / 10.6;
   transform-style: preserve-3d;
   will-change: transform;
 }
@@ -687,28 +689,27 @@ body:has(.h-root) {
    01. GESELECTEERD WERK — 4-CARD EXPANDING HORIZONTAL GALLERY
    ═══════════════════════════════════════════════════════════════════════════ */
 .m-expand-gallery {
-  display: flex;
-  gap: 16px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
   width: 100%;
-  min-height: 520px;
 }
 
 .m-expand-card {
-  flex: 1;
   min-width: 0;
   background: #F7F6F2;
   border: 1px solid #EAE7E1;
-  padding: 20px;
+  padding: 22px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   overflow: hidden;
-  will-change: flex-grow, background-color;
+  transition: border-color 0.35s ease, background-color 0.35s ease;
 }
 
 .m-expand-card.is-expanded {
-  flex: 2.15;
   background: #F2EFE9;
+  border-color: #DCD7CD;
 }
 
 .m-expand-card-link {
@@ -753,8 +754,7 @@ body:has(.h-root) {
 .m-expand-media {
   position: relative;
   width: 100%;
-  flex: 1;
-  min-height: 320px;
+  aspect-ratio: 16 / 10;
   overflow: hidden;
   background: #E6E2DA;
 }
@@ -792,12 +792,8 @@ body:has(.h-root) {
 .m-expand-sub {
   margin-top: 6px;
   font-size: 13.5px;
-  line-height: 1.4;
+  line-height: 1.45;
   color: #57544F;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
 }
 
 .m-expand-arrow {
@@ -981,7 +977,7 @@ body:has(.h-root) {
 .m-reel-media {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 8.6;
+  aspect-ratio: 16 / 10;
   overflow: hidden;
   background: #111111;
 }
@@ -2343,15 +2339,7 @@ body:has(.h-root) {
     grid-column: 7 / 13;
   }
   .m-expand-gallery {
-    flex-direction: column;
-    min-height: auto;
-  }
-  .m-expand-card,
-  .m-expand-card.is-expanded {
-    flex: none;
-  }
-  .m-expand-media {
-    min-height: 260px;
+    grid-template-columns: 1fr;
   }
   .m-numbers-grid,
   .m-pricing-grid {
@@ -2407,9 +2395,18 @@ body:has(.h-root) {
     margin: 16px auto;
   }
   .m-hero-stack {
-    width: min(82vw, 350px);
+    width: min(90vw, 354px);
+  }
+  .m-sec-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
   }
   .m-stack-caption {
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    padding: 7px 10px;
     opacity: 1;
     transform: none;
   }
@@ -2751,7 +2748,7 @@ body:has(.h-root) {
 .wk-item-media {
   position: relative;
   display: block;
-  aspect-ratio: 4 / 4.6;
+  aspect-ratio: 16 / 10;
   overflow: hidden;
   background: #F1EFEA;
 }
@@ -3504,4 +3501,105 @@ body:has(.h-root) {
   .waas-custom-link {
     transition: none;
   }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   TAP TARGETS (WCAG 2.5.8 / iOS 44px) — onzichtbare klikzone, geen visuele wijziging
+   ═══════════════════════════════════════════════════════════════════════════ */
+@media (hover: none), (pointer: coarse), (max-width: 760px) {
+  .m-hero-cta,
+  .m-stack-caption-link,
+  .m-stack-next-btn,
+  .h-footer-bottom-links a {
+    position: relative;
+  }
+  .m-hero-cta::after,
+  .m-stack-caption-link::after,
+  .m-stack-next-btn::after,
+  .h-footer-bottom-links a::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: max(100%, 44px);
+    height: 44px;
+    transform: translate(-50%, -50%);
+  }
+  .m-hero-mobile-menu-btn {
+    min-height: 44px;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   404 — PAGINA NIET GEVONDEN
+   ═══════════════════════════════════════════════════════════════════════════ */
+.m-notfound {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  align-items: center;
+  background: #FAFAF8;
+  color: #111111;
+  padding: clamp(32px, 6vw, 96px);
+}
+.m-notfound-inner {
+  max-width: 760px;
+}
+.m-notfound-label {
+  font-family: var(--ff-sans);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #6B6862;
+  margin: 0 0 24px;
+}
+.m-notfound-title {
+  font-family: var(--ff-d);
+  font-size: clamp(40px, 7vw, 88px);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  font-weight: 600;
+  margin: 0 0 24px;
+  text-wrap: balance;
+}
+.m-notfound-text {
+  font-family: var(--ff-sans);
+  font-size: 17px;
+  line-height: 1.55;
+  color: #484643;
+  max-width: 46ch;
+  margin: 0 0 40px;
+}
+.m-notfound-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  align-items: center;
+}
+.m-notfound-links a {
+  font-family: var(--ff-sans);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #111111;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  border-bottom: 1.5px solid transparent;
+}
+.m-notfound-links a:hover,
+.m-notfound-links a:focus-visible {
+  border-bottom-color: #111111;
+}
+.m-notfound-links .m-notfound-primary {
+  background: #111111;
+  color: #FFFFFF;
+  padding: 0 22px;
+  border: 0;
+}
+.m-notfound-links .m-notfound-primary:hover,
+.m-notfound-links .m-notfound-primary:focus-visible {
+  background: #2A2826;
 }

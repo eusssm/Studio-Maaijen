@@ -41,26 +41,44 @@ export const metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Studio Maaijen | UX/UI Design, Merk & Video',
+    description: 'Portfolio van Eugène Maaijen, gespecialiseerd in naadloze digitale ervaringen en webdesign.',
   },
   title: { template: '%s | Studio Maaijen', default: 'Studio Maaijen — UX/UI Design, Merk & Video' },
   description: "Eugène Maaijen — UX/UI Designer, Video Editor en Brand Creator gebaseerd in Nederland.",
 };
 
 
-export const jsonLd = {
+const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "LocalBusiness",
+  "@type": "ProfessionalService",
+  "@id": "https://www.studio-maaijen.nl/#studio",
   "name": "Studio Maaijen",
-  "description": "UX/UI Designer, Video Editor en Brand Creator",
+  "description": "Ontwerpstudio in Ridderkerk voor webdesign, UX/UI-design, merkidentiteit en video.",
   "url": "https://www.studio-maaijen.nl",
+  "image": "https://www.studio-maaijen.nl/opengraph-image.jpg",
+  "email": "info@studio-maaijen.nl",
+  "foundingDate": "2013",
+  "priceRange": "€€",
   "address": {
     "@type": "PostalAddress",
     "addressLocality": "Ridderkerk",
+    "addressRegion": "Zuid-Holland",
     "addressCountry": "NL"
   },
+  "areaServed": ["Ridderkerk", "Rotterdam", "Barendrecht", "Zwijndrecht", "Dordrecht", "Nederland"],
+  "knowsAbout": ["Webdesign", "UX/UI-design", "Merkidentiteit", "Videoproductie", "Next.js"],
   "founder": {
     "@type": "Person",
-    "name": "Eugène Maaijen"
+    "name": "Eugène Maaijen",
+    "jobTitle": "Founder & Creative Director"
+  },
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Websitepakketten",
+    "itemListElement": [
+      { "@type": "Offer", "name": "Landingspagina", "price": "80", "priceCurrency": "EUR", "description": "€ 80 per maand excl. btw gedurende 12 maanden, daarna € 30 per maand." },
+      { "@type": "Offer", "name": "Website met meerdere pagina's", "price": "80", "priceCurrency": "EUR", "description": "€ 80 per maand excl. btw gedurende 18 maanden, daarna € 30 per maand." }
+    ]
   },
   "sameAs": [
     "https://www.linkedin.com/in/eug%C3%A8ne-maaijen-4b658345/"

@@ -1,0 +1,28 @@
+# Studio Maaijen
+
+> Ontwerpstudio van Eugène Maaijen in Ridderkerk (Zuid-Holland). Sinds 2013 actief in webdesign, UX/UI-design, merkidentiteit en video. Eén vast aanspreekpunt voor ontwerp én techniek (Next.js, React, CMS). Werkt voor MKB in de regio Rotterdam–Drechtsteden en voor organisaties als VodafoneZiggo en De Kindertelefoon.
+
+## Diensten
+- UX/UI-design: user research, wireframes, prototypes en design systems.
+- Merkidentiteit: logo, typografie, kleur en brand guidelines.
+- Video: montage, motion graphics, color grading en sound design.
+- Websites op maat, gebouwd met Next.js en een eenvoudig CMS.
+
+## Pakketten (prijzen excl. btw)
+- Landingspagina: € 80 per maand gedurende 12 maanden, daarna € 30 per maand voor hosting en onderhoud. Doorlooptijd 1–2 weken.
+- Website met meerdere pagina's: € 80 per maand gedurende 18 maanden, daarna € 30 per maand. Doorlooptijd 2–4 weken.
+- Optionele uitbreiding (+ € 40 per maand): WhatsApp-koppeling, slimme aanvraagwizard of AI-chatbot.
+- Maatwerktrajecten op aanvraag.
+
+## Belangrijke pagina's
+- [Home](https://www.studio-maaijen.nl/): overzicht van werk, diensten, werkwijze en pakketten.
+- [Werk](https://www.studio-maaijen.nl/work): alle cases.
+- [Pakketten](https://www.studio-maaijen.nl/pakketten): volledige specificaties en tarieven.
+- [Gratis website-preview](https://www.studio-maaijen.nl/start): 7 korte vragen, direct een eerste ontwerp.
+- [Contact](https://www.studio-maaijen.nl/contact)
+
+## Contact
+- E-mail: info@studio-maaijen.nl
+- Locatie: Ridderkerk, Nederland
+- KvK: 92113273
+- LinkedIn: https://www.linkedin.com/in/eug%C3%A8ne-maaijen-4b658345/

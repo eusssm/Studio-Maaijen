@@ -3,6 +3,7 @@ import { curateProjects } from "../../lib/curated-cases";
 import WorkOverviewClient from "../../components/WorkOverviewClient";
 
 export const metadata = {
+  alternates: { canonical: '/work' },
   title: "Werk",
   description: "Alle projecten van Studio Maaijen: UX/UI design, merkidentiteiten en video.",
 };

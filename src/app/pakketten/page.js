@@ -2,6 +2,7 @@ import { performRequest } from '../../../lib/datocms';
 import PakkettenClient from '../../components/PakkettenClient';
 
 export const metadata = {
+  alternates: { canonical: '/pakketten' },
   title: 'Pakketten & tarieven',
   description:
     "Geen duizenden euro's vooraf. Kies een Landingspagina of Gewone website voor € 80 per maand excl. btw, daarna automatisch € 30 per maand voor hosting en onderhoud.",

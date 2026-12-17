@@ -2,6 +2,7 @@ import { performRequest } from '../../../lib/datocms';
 import ContactClient from '../../components/ContactClient';
 
 export const metadata = {
+  alternates: { canonical: '/contact' },
   title: 'Contact',
   description:
     'Neem contact op met Studio Maaijen voor een nieuwe website inclusief CMS, huisstijl of videoproductie.',

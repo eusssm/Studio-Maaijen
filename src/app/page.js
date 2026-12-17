@@ -1,6 +1,21 @@
 import { performRequest } from "../../lib/datocms";
 import { curateProjects } from "../lib/curated-cases";
 import HomeClient from "../components/HomeClient";
+import { FAQ_ITEMS } from "../lib/faq";
+
+export const metadata = {
+  alternates: { canonical: "/" },
+};
+
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: FAQ_ITEMS.map((item) => ({
+    "@type": "Question",
+    name: item.q,
+    acceptedAnswer: { "@type": "Answer", text: item.a },
+  })),
+};
 
 const PAGE_QUERY = `
   query HomeQuery {
@@ -127,6 +142,9 @@ export default async function Home() {
   const curatedProjects = curateProjects(projects);
 
   return (
-    <HomeClient homepage={homepage} projects={curatedProjects} testimonials={testimonials} packages={packages} />
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
+      <HomeClient homepage={homepage} projects={curatedProjects} testimonials={testimonials} packages={packages} />
+    </>
   );
 }

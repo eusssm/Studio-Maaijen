@@ -19,6 +19,7 @@ import {
 import { normalizePackages } from '../../lib/packages';
 import '../app/drukklaar.css';
 import '../app/mobius-scandi.css';
+import { FAQ_ITEMS } from '../lib/faq';
 
 const DEFAULT_CLIENTS = ['Vodafone Ziggo', 'De Kindertelefoon', 'Spotta', 'Enova', 'Blue Bricks', 'Gemeenten'];
 
@@ -144,29 +145,6 @@ const SUB_COL_1 =
 const SUB_COL_2 =
   'Al ruim dertien jaar combineer ik UX/UI-design, merkidentiteit, front-end development en videoproductie. Zo sluit je nieuwe website naadloos aan op je merk én het bewegende beeld.';
 
-const FAQ_ITEMS = [
-  {
-    q: 'Werk ik tijdens het traject direct met jou samen?',
-    a: 'Ja, altijd 1-op-1. Van de eerste kennismaking tot het ontwerp, de technische realisatie en de livegang heb je rechtstreeks contact met mij. Daardoor schakelen we snel en gaat er geen enkele nuance verloren.',
-  },
-  {
-    q: 'Wat is de gemiddelde doorlooptijd van een project?',
-    a: 'Een krachtige landingspagina staat vaak binnen 1 tot 2 weken live. Een complete bedrijfswebsite of rebranding duurt gemiddeld 2 tot 5 weken, afhankelijk van de omvang en beschikbare content.',
-  },
-  {
-    q: 'Kan ik mijn website na oplevering zelf aanpassen?',
-    a: 'Bij een Gewone website lever ik een overzichtelijk CMS mee waarin je zelf eenvoudig teksten, foto’s en nieuwe projecten aanpast. Kies je voor een Landingspagina, dan voer ik kleine wijzigingen vlot voor je door binnen het maandtarief.',
-  },
-  {
-    q: 'Hoe werkt het maandbedrag van € 80 en € 30 per maand?',
-    a: 'Je betaalt geen duizenden euro’s vooraf. Je gaat een vast opbouwtraject aan van € 80 per maand excl. btw (12 maanden bij een Landingspagina, 18 maanden bij een Gewone website) voor ontwerp, bouw en lancering. Na die looptijd zakt het tarief automatisch naar € 30 per maand excl. btw voor hosting, beveiliging en doorlopend onderhoud.',
-  },
-  {
-    q: 'Kan ik eerst vrijblijvend zien wat je voor mijn bedrijf kunt betekenen?',
-    a: 'Ja! Via de gratis preview-tool op deze website kun je in 2 minuten 7 korte vragen beantwoorden, waarna je direct een eerste interactieve schets voor jouw onderneming ontvangt.',
-  },
-];
-
 const DEFAULT_TESTIMONIALS = [
   {
     quote:
@@ -260,7 +238,7 @@ export default function HomeClient({ homepage, projects = [], testimonials = [],
   const faqIconRefs = useRef([]);
   const reelImgRefs = useRef([]);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [expandedCard, setExpandedCard] = useState(0);
+  const [expandedCard, setExpandedCard] = useState(null);
   const [openFaq, setOpenFaq] = useState(0);
   const [reelIdx, setReelIdx] = useState(0);
 
@@ -291,7 +269,7 @@ export default function HomeClient({ homepage, projects = [], testimonials = [],
     return () => document.body.classList.remove('menu-open');
   }, [menuOpen]);
 
-  /* GSAP animatie voor de 4-card Expanding Gallery (01 / Geselecteerd werk) */
+  /* GSAP animatie voor de 2×2 Werk-galerij (01 / Geselecteerd werk) */
   useEffect(() => {
     if (typeof window !== 'undefined' && window.matchMedia('(max-width: 1080px)').matches) return;
     expandCardRefs.current.forEach((cardEl, idx) => {
@@ -300,9 +278,8 @@ export default function HomeClient({ homepage, projects = [], testimonials = [],
       const img = cardEl.querySelector('.m-expand-media img');
       const arrow = cardEl.querySelector('.m-expand-arrow');
       gsap.to(cardEl, {
-        flexGrow: isExp ? 2.2 : 1,
         backgroundColor: isExp ? '#F2EFE9' : '#F7F6F2',
-        duration: 0.78,
+        duration: 0.45,
         ease: 'expo.out',
         overwrite: 'auto',
       });
@@ -584,6 +561,7 @@ export default function HomeClient({ homepage, projects = [], testimonials = [],
                     }}
                     className={`m-expand-card ${isExpanded ? 'is-expanded' : ''}`}
                     onMouseEnter={() => setExpandedCard(idx)}
+                    onMouseLeave={() => setExpandedCard(null)}
                     data-h-cursor="BEKIJK"
                   >
                     <Link href={`/work/${proj.slug}`} className="m-expand-card-link">

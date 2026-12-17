@@ -7,7 +7,7 @@ import { curateProjects } from '../../../lib/curated-cases';
 import PreviewPageClient from '../../../components/PreviewPageClient';
 
 export const metadata = {
-  title: 'Jouw Website Preview | Studio Maaijen',
+  title: 'Jouw Website Preview',
   description: 'Exclusieve website-preview ontworpen door Studio Maaijen.',
   robots: {
     index: false,
