@@ -1,12 +1,11 @@
 /**
  * Centrale mail- en opslaghelper voor Studio Maaijen formulieren.
- * - Bevat een strikt gelimiteerd DatoCMS Form Submitter token (alleen create op aanvragen)
- *   als fallback wanneer DATOCMS_CMA_TOKEN niet in Vercel env vars staat.
+ * - Leest het DatoCMS-token uitsluitend uit de environment variable DATOCMS_CMA_TOKEN
+ *   (in Vercel: een gelimiteerd Form Submitter token, alleen create op aanvragen).
  * - Verstuurt e-mail via Resend, Web3Forms of FormSubmit (met verplichte Origin/Referer headers).
  */
 
-export const DATOCMS_FORM_TOKEN =
-  process.env.DATOCMS_CMA_TOKEN || '99f9d654b1271b0a04a50582cd59f2';
+export const DATOCMS_FORM_TOKEN = process.env.DATOCMS_CMA_TOKEN || '';
 
 export async function sendMail({
   to = 'info@studio-maaijen.nl',
