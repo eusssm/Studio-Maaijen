@@ -1,0 +1,246 @@
+/* Susan Special Edition — Copper Silk & Obsidian Black */
+.susan-page {
+  --susan-bg: #080605;
+  --susan-surface: #120d0a;
+  --susan-ink: #f6efe9;
+  --susan-muted: rgba(246, 239, 233, 0.68);
+  --susan-copper: #d8905f;
+  --susan-copper-bright: #efc094;
+  --susan-copper-deep: #6b3b20;
+
+  position: relative;
+  min-height: 100svh;
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--susan-bg);
+  color: var(--susan-ink);
+  font-family: var(--ff-d), system-ui, -apple-system, sans-serif;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  -webkit-font-smoothing: antialiased;
+}
+
+.susan-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.42;
+}
+
+.susan-backdrop canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.susan-vignette {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 68% 58% at 50% 48%, rgba(216, 144, 95, 0.14) 0%, rgba(8, 6, 5, 0.45) 56%, rgba(8, 6, 5, 0.94) 100%),
+    linear-gradient(to bottom, rgba(8, 6, 5, 0.68) 0%, rgba(8, 6, 5, 0.08) 28%, rgba(8, 6, 5, 0.12) 70%, rgba(8, 6, 5, 0.9) 100%);
+}
+
+.susan-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  touch-action: none;
+  cursor: grab;
+}
+
+.susan-stage:active {
+  cursor: grabbing;
+}
+
+.susan-stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.susan-chrome {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(22px, 3.8vh, 42px) clamp(20px, 5vw, 60px) clamp(24px, 4.2vh, 42px);
+  pointer-events: none;
+  box-sizing: border-box;
+}
+
+.susan-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  max-width: 640px;
+  margin: 0 auto;
+  transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.susan-header-hidden {
+  opacity: 0;
+  transform: translateY(-14px);
+}
+
+.susan-eyebrow {
+  font-family: var(--ff-d), system-ui, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--susan-copper-bright);
+  opacity: 0.92;
+}
+
+.susan-title {
+  margin: 0;
+  font-family: "Helvetica Neue", Helvetica, Arial, var(--ff-d), sans-serif;
+  font-weight: 700;
+  font-size: clamp(3.1rem, 8.6vw, 5.4rem);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  color: var(--susan-ink);
+  text-shadow: 0 12px 48px rgba(0, 0, 0, 0.55);
+}
+
+.susan-title-heart {
+  color: var(--susan-copper-bright);
+  margin-left: 0.14em;
+  font-size: 0.88em;
+  vertical-align: 0.03em;
+}
+
+.susan-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 18px;
+  max-width: 520px;
+  margin: 0 auto;
+  pointer-events: auto;
+}
+
+.susan-caption {
+  margin: 0;
+  font-size: clamp(0.95rem, 1.8vw, 1.06rem);
+  line-height: 1.5;
+  color: var(--susan-muted);
+  max-width: 38ch;
+  text-wrap: balance;
+}
+
+.susan-progress {
+  width: 140px;
+  height: 2px;
+  border-radius: 999px;
+  background: rgba(246, 239, 233, 0.14);
+  overflow: hidden;
+  transition: opacity 0.4s ease;
+}
+
+.susan-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--susan-copper-deep), var(--susan-copper-bright));
+  transition: width 0.25s ease-out;
+}
+
+.susan-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.susan-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 0 28px;
+  border: 0;
+  border-radius: 999px;
+  font-family: var(--ff-d), system-ui, sans-serif;
+  font-size: 0.94rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.22s ease, opacity 0.22s ease, color 0.22s ease;
+}
+
+.susan-btn:focus-visible {
+  outline: 2px solid var(--susan-copper-bright);
+  outline-offset: 4px;
+}
+
+.susan-btn:active {
+  transform: scale(0.97);
+}
+
+.susan-btn-primary {
+  background: linear-gradient(135deg, #f2c79d 0%, #c97d4c 100%);
+  color: #140b06;
+  box-shadow: 0 14px 36px rgba(201, 125, 76, 0.28);
+}
+
+.susan-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 42px rgba(201, 125, 76, 0.38);
+}
+
+.susan-btn-ghost {
+  background: rgba(246, 239, 233, 0.08);
+  color: var(--susan-ink);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.susan-btn-ghost:hover {
+  background: rgba(246, 239, 233, 0.14);
+  transform: translateY(-1px);
+}
+
+.susan-hint {
+  margin: 0;
+  font-size: 0.8rem;
+  letter-spacing: 0.03em;
+  color: rgba(246, 239, 233, 0.45);
+}
+
+@media (max-width: 640px) {
+  .susan-chrome {
+    padding: 24px 20px 30px;
+  }
+
+  .susan-btn {
+    width: 100%;
+    min-width: 240px;
+  }
+
+  .susan-actions {
+    width: 100%;
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .susan-btn,
+  .susan-progress,
+  .susan-progress-fill {
+    transition: none;
+  }
+}

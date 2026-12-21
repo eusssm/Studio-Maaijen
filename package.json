@@ -7,16 +7,20 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "drafts": "node scripts/create-apple-mail-drafts.js"
+    "drafts": "node scripts/create-apple-mail-drafts.js",
+    "lint:slop": "node scripts/lint-slop.mjs",
+    "safari:iphone": "node scripts/safari-iphone.mjs"
   },
   "dependencies": {
     "@datocms/cma-client-node": "^5.4.17",
     "gsap": "^3.15.0",
     "next": "16.2.6",
     "react": "19.2.4",
-    "react-dom": "19.2.4"
+    "react-dom": "19.2.4",
+    "three": "^0.187.0"
   },
   "devDependencies": {
+    "axe-core": "^4.11.4",
     "eslint": "^9",
     "eslint-config-next": "16.2.6",
     "playwright": "^1.64.1"
