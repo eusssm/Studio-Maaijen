@@ -11,6 +11,7 @@ const nextConfig = {
   async redirects() {
     return [
       { source: '/cv', destination: '/portfolio', permanent: true },
+      { source: '/s', destination: '/susan', permanent: false },
     ]
   },
   /* config options here */
