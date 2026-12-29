@@ -2015,6 +2015,9 @@ body:has(.h-root) {
 }
 
 .h-footer-dim {
+  font-size: 14px;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
   color: #57544F !important;
 }
 
