@@ -468,7 +468,7 @@ export default function HomeClient({ homepage, projects = [], testimonials = [],
       <SiteNav menuOpen={menuOpen} setMenuOpen={setMenuOpen} />
 
       {/* ═══════════════════════════════════════════════════════════
-          00. MÖBIUS HERO — EXACT VOLGENS REFERENTIE + SCROLL-PEEL MOTION
+          MÖBIUS HERO — EXACT VOLGENS REFERENTIE + SCROLL-PEEL MOTION
           Top-left: Editorial intro · Top-right: 4 clean CharSwap nav items
           Center: Gedraaide case-stapel (peelt omhoog bij scroll)
           Bottom: Monumentaal per-char woordmerk + © + Klok
@@ -477,9 +477,9 @@ export default function HomeClient({ homepage, projects = [], testimonials = [],
         {/* Bovenste balk: Intro links + 4 ultra-clean nav kolommen rechts */}
         <div className="m-hero-top">
           <div className="m-hero-intro-col" data-h-hero-fade>
-            <h1 className="m-hero-intro">
-              <strong>Studio Maaijen<sup>®</sup></strong> — een ontwerpstudio die merken en digitale ervaringen vormgeeft met rust, helderheid en tijdloos vakmanschap. Vanuit Ridderkerk help ik ambitieuze bedrijven laten zien wie ze zijn en waar ze voor staan.
-            </h1>
+            <p className="m-hero-intro">
+              <strong>Studio Maaijen<sup>®</sup></strong> — websites, merkidentiteit en video vanuit Ridderkerk. Strak vakwerk voor ondernemers, al vanaf € 80 per maand zonder grote investering vooraf.
+            </p>
             <div className="m-hero-cta-wrap">
               <Link href="/start?bron=hero" className="m-hero-cta" data-h-magnet>
                 <CharSwap text="Gratis website-preview" />
@@ -511,34 +511,36 @@ export default function HomeClient({ homepage, projects = [], testimonials = [],
         {/* Centraal: De gelaagde, gedraaide stapel met jouw eigen cases */}
         <HeroVisual slides={reelSlides} />
 
-        {/* Onderaan: Monumentaal woordmerk links + © 2013-26 & Live Klok rechts */}
+        {/* Onderaan: Monumentaal woordmerk links + © 2013–27 & Live Klok rechts */}
         <div className="m-hero-bottom">
           <div className="m-hero-wordmark-wrap" data-h-hero-headline>
-            <div className="m-hero-wordmark" aria-hidden="true">
-              <SplitChars
-                text="Studio Maaijen"
-                className="m-hero-wordmark-text"
-                attr="data-m-hero-char"
-              />
-              <sup className="m-hero-reg" data-m-hero-char>®</sup>
-            </div>
+            <h1 className="m-hero-wordmark" aria-label="Studio Maaijen">
+              <span aria-hidden="true">
+                <SplitChars
+                  text="Studio Maaijen"
+                  className="m-hero-wordmark-text"
+                  attr="data-m-hero-char"
+                />
+                <sup className="m-hero-reg" data-m-hero-char>®</sup>
+              </span>
+            </h1>
           </div>
 
           <div className="m-hero-right-meta" data-h-hero-fade>
-            <span className="m-hero-copy" data-m-hero-copy>© 2013-26</span>
+            <span className="m-hero-copy" data-m-hero-copy>© 2013–27</span>
             <LiveClock className="m-hero-clock" />
           </div>
         </div>
       </section>
 
       {/* ═══════════════════════════════════════════════════════════
-          01. GESELECTEERD WERK — MÖBIUS 4-CARD EXPANDING GALLERY
+          GESELECTEERD WERK — MÖBIUS 4-CARD EXPANDING GALLERY
           ═══════════════════════════════════════════════════════════ */}
       <section id="werk" className="m-section m-work" data-theme="paper">
         <div className="h-wrap">
           <div className="m-sec-head" data-h="up">
             <div className="m-sec-title-stack">
-              <span className="m-sec-label">01 · Portfolio</span>
+              <span className="m-sec-label">Portfolio</span>
               <h2 className="m-sec-display">
                 <SplitChars text="Geselecteerd werk" attr="data-m-sec-char" />
               </h2>
@@ -570,7 +572,6 @@ export default function HomeClient({ homepage, projects = [], testimonials = [],
                   >
                     <Link href={`/work/${proj.slug}`} className="m-expand-card-link">
                       <div className="m-expand-card-top">
-                        <span className="m-expand-letter">{letter} /</span>
                         <span className="m-expand-cat">{cat}</span>
                       </div>
 
@@ -605,14 +606,14 @@ export default function HomeClient({ homepage, projects = [], testimonials = [],
       </section>
 
       {/* ═══════════════════════════════════════════════════════════
-          02. MANIFESTO — MÖBIUS SCRAMBLE WORD SCATTER-TO-LOCK
+          MANIFESTO — MÖBIUS SCRAMBLE WORD SCATTER-TO-LOCK
           Woorden vliegen vanuit het canvas samen tijdens het scrollen
           ═══════════════════════════════════════════════════════════ */}
       <section className="m-section m-manifesto" data-theme="paper">
         <div className="h-wrap">
           <div className="m-manifesto-grid">
             <div className="m-manifesto-left" data-h="up">
-              <span className="m-sec-label">02 · Filosofie</span>
+              <span className="m-sec-label">Filosofie</span>
               <span className="m-manifesto-tag">Eén senior maker · Korte lijnen</span>
             </div>
 
@@ -712,14 +713,14 @@ export default function HomeClient({ homepage, projects = [], testimonials = [],
       </section>
 
       {/* ═══════════════════════════════════════════════════════════
-          03. ONZE DIENSTEN — STICKY LEFT COLUMN + ARROWS + PILL TAGS
+          ONZE DIENSTEN — STICKY LEFT COLUMN + ARROWS + PILL TAGS
           ═══════════════════════════════════════════════════════════ */}
       <section id="services" className="m-section m-services" data-theme="paper">
         <div className="h-wrap">
           <div className="m-services-layout">
             {/* Linkerkolom: Sticky kop + Möbius kinetische /////// slash-bar */}
             <div className="m-services-sticky">
-              <span className="m-sec-label">03 · Expertise &amp; Diensten</span>
+              <span className="m-sec-label">Expertise &amp; Diensten</span>
               <h2 className="m-sec-display m-services-heading">
                 <SplitChars text="Onze diensten" attr="data-m-sec-char" />
               </h2>
@@ -740,9 +741,6 @@ export default function HomeClient({ homepage, projects = [], testimonials = [],
             <div className="m-services-list">
               {services.map((s, i) => (
                 <div key={i} className="m-service-row" data-m-service-row>
-                  <div className="m-service-index" aria-hidden="true">
-                    {s.index}
-                  </div>
                   <div className="m-service-main">
                     <span className="m-service-kicker">{s.title}</span>
                     <h3 className="m-service-statement">{s.statement}</h3>
@@ -762,13 +760,13 @@ export default function HomeClient({ homepage, projects = [], testimonials = [],
       </section>
 
       {/* ═══════════════════════════════════════════════════════════
-          04. STUDIO IN NUMBERS — SLOT-MACHINE DIGIT ROLLERS (0..9)
+          STUDIO IN NUMBERS — SLOT-MACHINE DIGIT ROLLERS (0..9)
           ═══════════════════════════════════════════════════════════ */}
       <section className="m-section m-numbers" data-theme="paper">
         <div className="h-wrap">
           <div className="m-sec-head" data-h="up">
             <div className="m-sec-title-stack">
-              <span className="m-sec-label">04 · Studio Maaijen in cijfers</span>
+              <span className="m-sec-label">Studio Maaijen in cijfers</span>
               <h2 className="m-sec-display">
                 <SplitChars text="In cijfers" attr="data-m-sec-char" />
               </h2>
@@ -815,13 +813,13 @@ export default function HomeClient({ homepage, projects = [], testimonials = [],
       </section>
 
       {/* ═══════════════════════════════════════════════════════════
-          05. DE MAKER / FOUNDER — MULTI-PLANE PARALLAX & PARTNERS
+          DE MAKER / FOUNDER — MULTI-PLANE PARALLAX & PARTNERS
           ═══════════════════════════════════════════════════════════ */}
       <section id="about" className="m-section m-founder" data-theme="paper">
         <div className="h-wrap">
           <div className="m-sec-head" data-h="up">
             <div className="m-sec-title-stack">
-              <span className="m-sec-label">05 · De Studio &amp; Oprichter</span>
+              <span className="m-sec-label">De Studio &amp; Oprichter</span>
               <h2 className="m-sec-display">
                 <SplitChars text="De Studio" attr="data-m-sec-char" />
               </h2>
@@ -891,13 +889,13 @@ export default function HomeClient({ homepage, projects = [], testimonials = [],
       </section>
 
       {/* ═══════════════════════════════════════════════════════════
-          06. TESTIMONIALS — SOCIAL PROOF & REFERENTIES
+          TESTIMONIALS — SOCIAL PROOF & REFERENTIES
           ═══════════════════════════════════════════════════════════ */}
       <section id="ervaringen" className="m-section m-testimonials" data-theme="paper">
         <div className="h-wrap">
           <div className="m-sec-head" data-h="up">
             <div className="m-sec-title-stack">
-              <span className="m-sec-label">06 · Ervaringen &amp; Resultaat</span>
+              <span className="m-sec-label">Ervaringen &amp; Resultaat</span>
               <h2 className="m-sec-display">
                 <SplitChars text="Wat opdrachtgevers zeggen" attr="data-m-sec-char" />
               </h2>
@@ -928,13 +926,13 @@ export default function HomeClient({ homepage, projects = [], testimonials = [],
       </section>
 
       {/* ═══════════════════════════════════════════════════════════
-          07. HET PROCES — 01–12 TIMELINE RULER + SCRUBBED PROGRESS
+          HET PROCES — 01–12 TIMELINE RULER + SCRUBBED PROGRESS
           ═══════════════════════════════════════════════════════════ */}
       <section id="werkwijze" className="m-section m-process" data-theme="paper" data-m-process>
         <div className="h-wrap">
           <div className="m-sec-head" data-h="up">
             <div className="m-sec-title-stack">
-              <span className="m-sec-label">07 · Werkwijze</span>
+              <span className="m-sec-label">Werkwijze</span>
               <h2 className="m-sec-display">
                 <SplitChars text="Het proces" attr="data-m-sec-char" />
               </h2>
@@ -974,13 +972,13 @@ export default function HomeClient({ homepage, projects = [], testimonials = [],
       </section>
 
       {/* ═══════════════════════════════════════════════════════════
-          08. PAKKETTEN & INVESTERING + GRATIS PREVIEW TOOL
+          PAKKETTEN & INVESTERING + GRATIS PREVIEW TOOL
           ═══════════════════════════════════════════════════════════ */}
       <section id="pakketten" className="m-section m-pricing" data-theme="paper">
         <div className="h-wrap">
           <div className="m-sec-head" data-h="up">
             <div className="m-sec-title-stack">
-              <span className="m-sec-label">08 · Pakketten &amp; tarieven</span>
+              <span className="m-sec-label">Pakketten &amp; tarieven</span>
               <h2 className="m-sec-display">
                 <SplitChars text="Pakketten" attr="data-m-sec-char" />
               </h2>
@@ -1025,12 +1023,12 @@ export default function HomeClient({ homepage, projects = [], testimonials = [],
       </section>
 
       {/* ═══════════════════════════════════════════════════════════
-          09. CONVERSATIONAL CONTACT ("LET'S TALK!") + SMOOTH FAQ
+          CONVERSATIONAL CONTACT ("LET'S TALK!") + SMOOTH FAQ
           ═══════════════════════════════════════════════════════════ */}
       <section id="cta" className="m-section m-talk" data-theme="paper">
         <div className="h-wrap">
           <div className="m-sec-head" data-h="up">
-            <span className="m-sec-label">09 · Contact &amp; Vragen</span>
+            <span className="m-sec-label">Contact &amp; Vragen</span>
             <span className="m-sec-note">Reactie binnen 2 werkdagen</span>
           </div>
 

@@ -270,6 +270,25 @@ export default function HeroVisual({ slides = [] }) {
           );
         })}
       </div>
+
+      {validSlides[active] && (
+        <div className="m-stack-mobile-bar">
+          <Link href={`/work/${validSlides[active].slug}`} className="m-stack-caption-link">
+            <span className="m-stack-client">{validSlides[active].client}</span>
+            <span className="m-stack-cta">Bekijk case ↗</span>
+          </Link>
+          {count > 1 && (
+            <button
+              type="button"
+              className="m-stack-next-btn"
+              onClick={nextSlide}
+              aria-label="Volgende case in stapel"
+            >
+              Volgende ↻
+            </button>
+          )}
+        </div>
+      )}
     </div>
   );
 }

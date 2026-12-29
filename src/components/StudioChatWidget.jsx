@@ -35,7 +35,11 @@ export default function StudioChatWidget() {
   const threadRef = useRef(null);
   const inputRef = useRef(null);
 
-  const hidden = pathname.startsWith('/start') || pathname.startsWith('/preview') || pathname.startsWith('/susan');
+  const hidden =
+    pathname.startsWith('/start') ||
+    pathname.startsWith('/preview') ||
+    pathname.startsWith('/susan') ||
+    pathname.startsWith('/leads-dashboard');
 
   useEffect(() => {
     if (!open) return;

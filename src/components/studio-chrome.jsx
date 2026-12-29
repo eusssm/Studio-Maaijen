@@ -147,7 +147,7 @@ export function SplitChars({ text = '', className = '', attr = 'data-m-char' }) 
 
 /* Live Ridderkerk klok voor de Möbius Hero & Footer */
 export function LiveClock({ className = '' }) {
-  const [timeStr, setTimeStr] = useState('09:00');
+  const [timeStr, setTimeStr] = useState('');
 
   useEffect(() => {
     const update = () => {
@@ -171,8 +171,8 @@ export function LiveClock({ className = '' }) {
 
   return (
     <span className={`m-clock ${className}`}>
-      <span className="m-clock-city">RIDDERKERK, NL</span>{' '}
-      <strong className="m-clock-time">{timeStr}</strong>
+      <span className="m-clock-city">RIDDERKERK, NL</span>
+      {timeStr ? <strong className="m-clock-time" suppressHydrationWarning>{timeStr}</strong> : null}
     </span>
   );
 }

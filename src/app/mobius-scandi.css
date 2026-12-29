@@ -529,6 +529,10 @@ body:has(.h-root) {
   flex-shrink: 0;
 }
 
+.m-stack-mobile-bar {
+  display: none;
+}
+
 /* ── ONDERKANT HERO: MONUMENTAAL WOORDMERK + JAARTAL + LIVE KLOK ── */
 .m-hero-bottom {
   position: relative;
@@ -628,7 +632,6 @@ body:has(.h-root) {
   background: #FFFFFF;
   color: #111111;
   padding: clamp(72px, 9vw, 144px) 0;
-  border-bottom: 1px solid #EAE7E1;
 }
 
 .m-sec-head {
@@ -638,7 +641,6 @@ body:has(.h-root) {
   gap: 20px;
   padding-bottom: 18px;
   margin-bottom: clamp(40px, 5vw, 72px);
-  border-bottom: 1px solid #E6E3DD;
 }
 
 .m-sec-label {
@@ -727,18 +729,16 @@ body:has(.h-root) {
 .m-expand-card {
   min-width: 0;
   background: #F7F6F2;
-  border: 1px solid #EAE7E1;
-  padding: 22px;
+  padding: 24px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   overflow: hidden;
-  transition: border-color 0.35s ease, background-color 0.35s ease;
+  transition: background-color 0.35s ease;
 }
 
 .m-expand-card.is-expanded {
   background: #F2EFE9;
-  border-color: #DCD7CD;
 }
 
 .m-expand-card-link {
@@ -1090,12 +1090,10 @@ body:has(.h-root) {
 
 .m-service-row {
   display: grid;
-  grid-template-columns: 84px 1fr;
-  column-gap: 24px;
+  grid-template-columns: 1fr;
   row-gap: 16px;
   align-items: start;
-  padding: clamp(36px, 4.5vw, 60px) 0;
-  border-bottom: 1px solid #E6E3DD;
+  padding: clamp(32px, 4vw, 52px) 0;
 }
 
 .m-service-row:first-child {
@@ -2433,12 +2431,21 @@ body:has(.h-root) {
     gap: 14px;
   }
   .m-stack-caption {
-    left: 8px;
-    right: 8px;
-    bottom: 8px;
-    padding: 7px 10px;
-    opacity: 1;
-    transform: none;
+    display: none;
+  }
+  .m-stack-mobile-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: min(90vw, 354px);
+    margin: 14px auto 0;
+    padding: 12px 14px;
+    background: #F7F6F2;
+    color: #111111;
+    font-family: var(--ff-sans);
+    font-size: 12px;
+    font-weight: 600;
   }
   .m-hero-bottom {
     grid-template-columns: 1fr;
@@ -3671,13 +3678,13 @@ body:has(.h-root) {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  min-height: 44px;
-  padding: 0 18px;
+  min-height: 40px;
+  padding: 0 16px;
   border-radius: 999px;
   background: #111111;
   color: #FAFAF8;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.22);
+  border: 0;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.05em;
