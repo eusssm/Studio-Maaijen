@@ -7,6 +7,8 @@
    ───────────────────────────────────────────────────────────── */
 
 export const CURATED_ORDER = [
+  'werkenbij-van-mierlo',
+  'werkenbij-green-simplicity',
   'twelve-turns',
   'vodafoneziggo-ztv',
   'studiochair',
@@ -24,6 +26,22 @@ export const CURATED_ORDER = [
 ];
 
 const CURATED_SUMMARIES = {
+  'werkenbij-van-mierlo': {
+    title: 'Werken bij Van Mierlo Groep',
+    client: 'Van Mierlo & Restrukto',
+    projectType: 'UX/UI & Werkenbij Platform',
+    categories: [{ name: 'UX/UI Design' }, { name: 'Design Systems' }],
+    introText:
+      'Eén centrale werken-bij hub voor Van Mierlo en Restrukto in Maasdijk: 19 vacatures overzichtelijk gebundeld, echte verhalen van de bouwplaats en solliciteren binnen een minuut.',
+  },
+  'werkenbij-green-simplicity': {
+    title: 'Werken bij Green Simplicity',
+    client: 'Green Simplicity (GreenV)',
+    projectType: 'UX/UI & Recruitment Platform',
+    categories: [{ name: 'UX/UI Design' }, { name: 'Design Systems' }],
+    introText:
+      'Zelfstandig recruitmentplatform voor de specialist in indoor en vertical farming: strak design system, mobile-first vacatureflow en verhalen van de mensen achter de techniek.',
+  },
   'de-kindertelefoon': {
     title: 'De Kindertelefoon',
     client: 'De Kindertelefoon',
@@ -140,6 +158,158 @@ const CURATED_SUMMARIES = {
 
 /* Standalone cases (niet in gedeelde DatoCMS, wel in het CV) */
 export const STANDALONE_CASES = {
+  'werkenbij-van-mierlo': {
+    id: 'local-werkenbij-van-mierlo',
+    slug: 'werkenbij-van-mierlo',
+    title: 'Werken bij Van Mierlo Groep',
+    client: 'Van Mierlo & Restrukto',
+    projectType: 'UX/UI & Werkenbij Platform',
+    categories: [{ name: 'UX/UI Design' }, { name: 'Design Systems' }],
+    introText: CURATED_SUMMARIES['werkenbij-van-mierlo'].introText,
+    coverImage: {
+      url: '/images/cases/van-mierlo/01-cover-hero.webp',
+      alt: 'Werken bij Van Mierlo Groep — MacBook Pro mockup van werkenbijvmierlo.nl',
+    },
+    pageBuilder: [
+      {
+        id: 'vm-1',
+        _modelApiKey: 'block_text',
+        title: 'Eén werken-bij platform voor Van Mierlo en Restrukto',
+        subtitle: 'Uitgangspunt',
+        darkTheme: false,
+        content:
+          '<p>In Maasdijk bouwen <strong>Van Mierlo</strong> (nieuwbouw en gebiedsontwikkeling) en <strong>Restrukto</strong> (renovatie en transformatie) samen aan 55 lopende projecten. Tot voor kort stonden vacatures verspreid over losse bedrijfswebsites, waardoor vakmensen en starters het totale aanbod van het familiebedrijf niet in één keer konden overzien.</p><p>Het doel: één herkenbare werken-bij hub die laat zien wie er achter de bouwplaatsen zitten en solliciteren terugbrengt tot een korte, directe stap.</p>',
+      },
+      {
+        id: 'vm-img-trio',
+        _modelApiKey: 'block_image',
+        image: {
+          url: '/images/cases/van-mierlo/02-responsive-trio.webp',
+          alt: 'Responsive weergave van werkenbijvmierlo.nl op Studio Display, MacBook Pro en iPhone Pro',
+        },
+      },
+      {
+        id: 'vm-2',
+        _modelApiKey: 'block_text',
+        title: 'Ontwerp dat aansluit op het echte bouwwerk',
+        subtitle: 'UX/UI Design & visuele taal',
+        darkTheme: true,
+        content:
+          '<p>De beeldtaal vertrekt vanuit de praktijk van beide bedrijven: krachtige schuine vlakken, stevige <em>Metropolis</em>-koppen, rustige <em>Open Sans</em>-broodtekst en het herkenbare oranje uit de huisstijl van Van Mierlo en Restrukto. Echte fotografie van collega’s op de steiger en op kantoor krijgt de ruimte, zonder overbodige versiering.</p><p>Op mobiel filtert een kandidaat direct door alle 19 vacatures van beide bedrijven zonder door geneste menu’s te hoeven zoeken.</p>',
+      },
+      {
+        id: 'vm-img-pair-1',
+        _modelApiKey: 'block_double_image',
+        imageLeft: {
+          url: '/images/cases/van-mierlo/03-mobile-ux.webp',
+          alt: 'Mobiele vacatureweergave van werkenbijvmierlo.nl op iPhone Pro',
+        },
+        imageRight: {
+          url: '/images/cases/van-mierlo/04-vacatures-desktop.webp',
+          alt: 'Desktop vacatureoverzicht voor Van Mierlo en Restrukto op Studio Display',
+        },
+      },
+      {
+        id: 'vm-3',
+        _modelApiKey: 'block_text',
+        title: 'Korte vacatureflow en verhalen uit de praktijk',
+        subtitle: 'Sollicitatieflow & beheer',
+        darkTheme: false,
+        ctaLabel: 'Bekijk werkenbijvmierlo.nl',
+        ctaUrl: 'https://werkenbijvmierlo.nl/',
+        content:
+          '<p>Elke vacaturepagina toont bovenaan direct de kerngegevens — bedrijf, standplaats, uren en niveau — gevolgd door een laagdrempelige sollicitatieknop waarmee kandidaten binnen een minuut reageren. HR beheert functies en collega-verhalen zelfstandig in het CMS en zet nieuwe vacatures direct in voor campagnes op LinkedIn en Instagram.</p>',
+      },
+      {
+        id: 'vm-img-pair-2',
+        _modelApiKey: 'block_double_image',
+        imageLeft: {
+          url: '/images/cases/van-mierlo/05-sollicitatieflow.webp',
+          alt: 'Vacaturedetailpagina Projectontwikkelaar met directe sollicitatieflow',
+        },
+        imageRight: {
+          url: '/images/cases/van-mierlo/06-verhalen-tablet.webp',
+          alt: 'Collega-verhalen van Van Mierlo en Restrukto op iPad Pro',
+        },
+      },
+    ],
+  },
+  'werkenbij-green-simplicity': {
+    id: 'local-werkenbij-green-simplicity',
+    slug: 'werkenbij-green-simplicity',
+    title: 'Werken bij Green Simplicity',
+    client: 'Green Simplicity (GreenV)',
+    projectType: 'UX/UI & Recruitment Platform',
+    categories: [{ name: 'UX/UI Design' }, { name: 'Design Systems' }],
+    introText: CURATED_SUMMARIES['werkenbij-green-simplicity'].introText,
+    coverImage: {
+      url: '/images/cases/green-simplicity/01-cover-hero.webp',
+      alt: 'Werken bij Green Simplicity — MacBook Pro mockup van werkenbijgreensimplicity.com',
+    },
+    pageBuilder: [
+      {
+        id: 'gs-1',
+        _modelApiKey: 'block_text',
+        title: 'Van losse vacaturepagina naar eigen recruitmentplatform',
+        subtitle: 'Uitgangspunt',
+        darkTheme: false,
+        content:
+          '<p><strong>Green Simplicity</strong> (onderdeel van GreenV) ontwikkelt modulaire systemen voor indoor en vertical farming en plantgericht onderzoek. Die groei vraagt om schaars technisch en commercieel talent. Een standaard vacaturepagina op de corporate website laat te weinig zien van de techniek, de cultuur en de mensen erachter.</p><p>Daarom is een zelfstandig recruitmentplatform ontworpen waarin merkbeleving en een snelle sollicitatieflow bij elkaar komen.</p>',
+      },
+      {
+        id: 'gs-img-trio',
+        _modelApiKey: 'block_image',
+        image: {
+          url: '/images/cases/green-simplicity/02-responsive-trio.webp',
+          alt: 'Responsive weergave van werkenbijgreensimplicity.com op desktop, laptop en mobiel',
+        },
+      },
+      {
+        id: 'gs-2',
+        _modelApiKey: 'block_text',
+        title: 'Drempels wegnemen met een helder design system',
+        subtitle: 'UX/UI Design & mobile-first',
+        darkTheme: true,
+        content:
+          '<p>De merkidentiteit van Green Simplicity is doorvertaald naar een modulair design system met vaste typografie, hoog kleurcontrast en royale witruimte. Authentieke fotografie en verhalen van de werkvloer vormen het anker, ondersteund door subtiele micro-interacties.</p><p>De hele route is mobile-first ingericht: van het verkennen van de organisatie tot direct reageren in enkele klikken, zonder lange formulierdrempels.</p>',
+      },
+      {
+        id: 'gs-img-pair-1',
+        _modelApiKey: 'block_double_image',
+        imageLeft: {
+          url: '/images/cases/green-simplicity/03-mobile-ux.webp',
+          alt: 'Mobile-first sollicitatie-ervaring op iPhone Pro voor Green Simplicity',
+        },
+        imageRight: {
+          url: '/images/cases/green-simplicity/04-vacatures-desktop.webp',
+          alt: 'Modulair vacatureoverzicht van werkenbijgreensimplicity.com op Studio Display',
+        },
+      },
+      {
+        id: 'gs-3',
+        _modelApiKey: 'block_text',
+        title: 'Modulaire opbouw voor snelle HR-campagnes',
+        subtitle: 'Structuur & resultaat',
+        darkTheme: false,
+        ctaLabel: 'Bekijk werkenbijgreensimplicity.com',
+        ctaUrl: 'https://werkenbijgreensimplicity.com/',
+        content:
+          '<p>Alle bouwstenen — van vacaturekaarten en filters tot medewerkerverhalen en conversieblokken — zijn herbruikbaar opgezet in het CMS. HR en marketing plaatsen zelfstandig nieuwe functies, zetten campagnes live en sturen direct bij op vindbaarheid. Het resultaat is een schaalbaar platform dat laat zien waarom technisch talent bij Green Simplicity wil werken.</p>',
+      },
+      {
+        id: 'gs-img-pair-2',
+        _modelApiKey: 'block_double_image',
+        imageLeft: {
+          url: '/images/cases/green-simplicity/05-sollicitatieflow.webp',
+          alt: 'Vacaturedetailpagina met conversiegerichte sollicitatieflow in 3D browservenster',
+        },
+        imageRight: {
+          url: '/images/cases/green-simplicity/06-verhalen-tablet.webp',
+          alt: 'Medewerkerverhalen op werkenbijgreensimplicity.com getoond op iPad Pro',
+        },
+      },
+    ],
+  },
   'dtl-coaching': {
     id: 'local-dtl-coaching',
     slug: 'dtl-coaching',
