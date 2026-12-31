@@ -212,22 +212,22 @@ function initList(list) {
       const body = item.querySelectorAll('.wk-item-title, .wk-item-desc, .wk-item-cat');
 
       gsap
-        .timeline({ scrollTrigger: { trigger: item, start: 'top 88%', once: true } })
+        .timeline({ scrollTrigger: { trigger: item, start: 'top 92%', once: true } })
         .fromTo(
           media,
-          { clipPath: 'inset(18% 8% 0% 8%)', y: 60 },
-          { clipPath: 'inset(0% 0% 0% 0%)', y: 0, duration: 1.3, ease: 'expo.out' }
+          { clipPath: 'inset(10% 0% 0% 0%)', y: 36 },
+          { clipPath: 'inset(0% 0% 0% 0%)', y: 0, duration: 1.1, ease: 'expo.out' }
         )
-        .fromTo(img, { scale: 1.25 }, { scale: 1, duration: 1.6, ease: 'expo.out' }, 0)
-        .fromTo(body, { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, ease: 'expo.out', stagger: 0.08 }, 0.35);
+        .fromTo(img, { scale: 1.06 }, { scale: 1, duration: 1.3, ease: 'expo.out' }, 0)
+        .fromTo(body, { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: 'expo.out', stagger: 0.06 }, 0.25);
 
-      /* zachte parallax binnen het kader tijdens het scrollen */
+      /* zachte parallax binnen het kader tijdens het scrollen zonder mockup-crop */
       if (img) {
         gsap.fromTo(
           img,
-          { yPercent: -6 },
+          { yPercent: -2.5 },
           {
-            yPercent: 6,
+            yPercent: 2.5,
             ease: 'none',
             scrollTrigger: { trigger: media, start: 'top bottom', end: 'bottom top', scrub: 0.6 },
           }
@@ -244,7 +244,7 @@ export default function WorkOverviewClient({ projects = [], homepage }) {
   const listRef = useRef(null);
   const cardRefs = useRef([]);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [viewMode, setViewMode] = useState('canvas');
+  const [viewMode, setViewMode] = useState('list');
 
   const list = useMemo(() => projects.filter(p => p?.slug), [projects]);
 
@@ -352,16 +352,21 @@ export default function WorkOverviewClient({ projects = [], homepage }) {
           <SplitChars text="Werk" attr="data-wk-list-char" />
         </h2>
         <ul className="wk-items">
-          {list.map(proj => {
+          {list.map((proj, idx) => {
             const name = proj.client || proj.title;
             const cats = proj.categories?.map(c => c.name).filter(Boolean) || [];
             const desc = caseDescription(proj);
             return (
               <li key={proj.slug} className="wk-item">
-                <Link href={`/work/${proj.slug}`} className="wk-item-link">
+                <Link href={`/work/${proj.slug}`} className="wk-item-link" data-h-cursor="BEKIJK">
                   <span className="wk-item-media">
                     {proj.coverImage?.url ? (
-                      <img src={sized(proj.coverImage.url, 1100)} alt="" loading="lazy" decoding="async" />
+                      <img
+                        src={sized(proj.coverImage.url, 1400)}
+                        alt={proj.title || name}
+                        loading={idx < 4 ? 'eager' : 'lazy'}
+                        decoding="async"
+                      />
                     ) : null}
                   </span>
                   <span className="wk-item-body">
@@ -383,19 +388,19 @@ export default function WorkOverviewClient({ projects = [], homepage }) {
         <div className="wk-view-toggle" role="group" aria-label="Weergavekeuze">
           <button
             type="button"
+            className={`wk-toggle-pill ${viewMode === 'list' ? 'is-active' : ''}`}
+            onClick={() => setViewMode('list')}
+            aria-pressed={viewMode === 'list'}
+          >
+            <span>☰ Overzicht</span>
+          </button>
+          <button
+            type="button"
             className={`wk-toggle-pill ${viewMode === 'canvas' ? 'is-active' : ''}`}
             onClick={() => setViewMode('canvas')}
             aria-pressed={viewMode === 'canvas'}
           >
             <span>☵ Canvas</span>
-          </button>
-          <button
-            type="button"
-            className={`wk-toggle-pill ${viewMode === 'list' ? 'is-active' : ''}`}
-            onClick={() => setViewMode('list')}
-            aria-pressed={viewMode === 'list'}
-          >
-            <span>☰ Lijst</span>
           </button>
         </div>
 
