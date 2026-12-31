@@ -18,22 +18,32 @@ gsap.registerPlugin(ScrollTrigger);
 
 const DESKTOP_MQ = '(min-width: 1025px)';
 
-/* Vaste compositie (x, y, breedte, hoogte) op een referentie-tegel van 2600 × 2300 (exact zoals mobius.framer.website/work) */
-const TILE_W = 2600;
-const TILE_H = 2300;
+/* Vaste compositie (x, y, breedte, hoogte) op een oneindige tegel van 2800 × 2400.
+   Slots 0..3 omlijsten bij binnenkomst het midden ("Werk" + "scroll / drag") zonder overlap;
+   alle kaders volgen ~1.45:1 landscape-verhoudingen zodat geen enkele mockup wordt afgesneden. */
+const TILE_W = 2800;
+const TILE_H = 2400;
 const SLOTS = [
-  [-184, -682, 380, 507],
-  [900, -685, 500, 375],
-  [1550, 1086, 500, 375],
-  [1662, -567, 380, 507],
-  [-288, 791, 380, 504],
-  [1610, 307, 380, 507],
-  [362, 1066, 380, 507],
-  [-348, 120, 500, 375],
-  [362, -406, 380, 507],
-  [960, 652, 380, 507],
-  [275, 420, 380, 507],
-  [1090, -84, 380, 507],
+  /* 4 hoeken rondom "Werk" op de initiële viewport */
+  [65, 110, 480, 330],
+  [1135, 95, 480, 330],
+  [85, 595, 480, 330],
+  [1115, 585, 480, 330],
+  /* Bovenste strook (buiten viewport tot je scrollt/sleept) */
+  [-560, -520, 470, 325],
+  [100, -540, 490, 338],
+  [790, -500, 460, 318],
+  [1460, -550, 490, 338],
+  /* Linker- en rechterflank */
+  [-570, 120, 490, 338],
+  [-540, 680, 460, 318],
+  [1750, 130, 470, 325],
+  [1730, 690, 490, 338],
+  /* Onderste strook */
+  [-550, 1240, 480, 330],
+  [110, 1260, 460, 318],
+  [780, 1220, 500, 345],
+  [1470, 1250, 480, 330],
 ];
 
 const CASE_SUBTITLE_OVERRIDES = {
